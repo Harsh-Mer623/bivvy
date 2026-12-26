@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ backup/transfer rules. See backup_rules.xml for why each path is excluded; keep
+  the two files in sync. Both sections list the same paths on purpose: device-to-device
+  transfer would otherwise copy the multi-GB models/ directory over the cable/Wi-Fi.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="models" />
+        <exclude domain="file" path="sandbox" />
+        <exclude domain="file" path="memories.json.enc" />
+        <exclude domain="file" path="chat_history.json.enc" />
+        <exclude domain="file" path="mcp_servers.json.enc" />
+        <exclude domain="file" path="hf_token.enc" />
+        <exclude domain="file" path="memories.json.enc.unreadable" />
+        <exclude domain="file" path="chat_history.json.enc.unreadable" />
+        <exclude domain="file" path="mcp_servers.json.enc.unreadable" />
+        <exclude domain="file" path="hf_token.enc.unreadable" />
+        <exclude domain="file" path="tool_approvals.json" />
+        <exclude domain="sharedpref" path="hf_secure_prefs.xml" />
+        <exclude domain="sharedpref" path="assistant_alarms.xml" />
+        <exclude domain="sharedpref" path="heartbeat_state.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="models" />
+        <exclude domain="file" path="sandbox" />
+        <exclude domain="file" path="memories.json.enc" />
+        <exclude domain="file" path="chat_history.json.enc" />
+        <exclude domain="file" path="mcp_servers.json.enc" />
+        <exclude domain="file" path="hf_token.enc" />
+        <exclude domain="file" path="memories.json.enc.unreadable" />
+        <exclude domain="file" path="chat_history.json.enc.unreadable" />
+        <exclude domain="file" path="mcp_servers.json.enc.unreadable" />
+        <exclude domain="file" path="hf_token.enc.unreadable" />
+        <exclude domain="file" path="tool_approvals.json" />
+        <exclude domain="sharedpref" path="hf_secure_prefs.xml" />
+        <exclude domain="sharedpref" path="assistant_alarms.xml" />
+        <exclude domain="sharedpref" path="heartbeat_state.xml" />
+    </device-transfer>
+</data-extraction-rules>

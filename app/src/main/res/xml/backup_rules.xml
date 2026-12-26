@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11-and-below backup rules. Same exclusions as data_extraction_rules.xml, for the
+  same reasons (keep the two in sync):
+   - models/ is 2-3 GB per model: it exceeds the 25 MB cloud-backup quota (which fails the
+     whole backup) and would be re-downloaded or re-imported anyway;
+   - sandbox/ is a re-creatable Alpine rootfs (hundreds of MB, symlinks/special files);
+   - the *.enc stores are encrypted with a Keystore key that is never backed up, so a restored
+     copy could never be decrypted;
+   - tool_approvals.json: "always allow" decisions must not silently carry over to a new device.
+  Left in the backup: settings.json (small, harmless preferences).
+-->
+<full-backup-content>
+    <exclude domain="file" path="models" />
+    <exclude domain="file" path="sandbox" />
+    <exclude domain="file" path="memories.json.enc" />
+    <exclude domain="file" path="chat_history.json.enc" />
+    <exclude domain="file" path="mcp_servers.json.enc" />
+    <exclude domain="file" path="hf_token.enc" />
+    <exclude domain="file" path="memories.json.enc.unreadable" />
+    <exclude domain="file" path="chat_history.json.enc.unreadable" />
+    <exclude domain="file" path="mcp_servers.json.enc.unreadable" />
+    <exclude domain="file" path="hf_token.enc.unreadable" />
+    <exclude domain="file" path="tool_approvals.json" />
+    <exclude domain="sharedpref" path="hf_secure_prefs.xml" />
+    <exclude domain="sharedpref" path="assistant_alarms.xml" />
+    <exclude domain="sharedpref" path="heartbeat_state.xml" />
+</full-backup-content>

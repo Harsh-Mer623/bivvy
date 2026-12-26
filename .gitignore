@@ -1,0 +1,35 @@
+# Build output
+build/
+app/build/
+.gradle/
+.kotlin/
+.externalNativeBuild
+.cxx/
+captures/
+*.apk
+*.aab
+
+# IDE / OS
+*.iml
+.idea/
+.DS_Store
+local.properties
+
+# Secrets: never commit signing keys or their passwords
+*.keystore
+*.jks
+keystore.properties
+
+# JVM crash dumps (contain local paths and usernames)
+hs_err_pid*.log
+replay_pid*.log
+
+# Local vendor files (the Nothing Glyph SDK is not used and must not be redistributed).
+app/libs/
+
+# Local AI-tool folders and planning notes
+.claude/
+.agents/
+.code-review-graph/
+skills-lock.json
+docs/superpowers/

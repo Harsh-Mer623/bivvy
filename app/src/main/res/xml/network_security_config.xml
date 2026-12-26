@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  https-only for the app's own HTTP stacks (HttpURLConnection: model downloads, sandbox rootfs).
+
+  IMPORTANT: do NOT add a <domain-config> here. With any per-domain config, Android's
+  RootTrustManager refuses the non-hostname-aware checkServerTrusted() call that Ktor's CIO engine
+  makes, and EVERY https MCP connection / web tool then fails with "Domain specific configurations
+  require that hostname aware checkServerTrusted ... is used". (Found via logcat on a real device.)
+
+  Ktor's CIO engine (MCP connections, web tools) opens raw sockets and is not governed by cleartext
+  rules; the app enforces its own rule in util/HostPolicy.kt + McpManager.checkHttpUrlAllowed:
+  https anywhere, plain http only to local/private hosts.
+  Only system CAs are trusted; user-installed CAs are not. No debug-only overrides.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

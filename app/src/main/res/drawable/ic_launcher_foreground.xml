@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bivvy mark: a small creature peeking out of its bivvy bag. Signal-orange hood, dark opening,
+  two cream eyes. Everything sits inside the 66dp adaptive-icon safe zone (~33 around 54,54).
+  These are the logo's source colours; ui/theme/Color.kt derives the app palette from them.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Bag / hood. -->
+    <path
+        android:fillColor="#FFFF7A3D"
+        android:pathData="M35,48.5A19,19 0,0 1,73 48.5L73,73.5A8,8 0,0 1,65 81.5L43,81.5A8,8 0,0 1,35 73.5Z" />
+
+    <!-- Opening. -->
+    <path
+        android:fillColor="#FF2B1409"
+        android:pathData="M41,49.5a13,14 0,1 0,26 0a13,14 0,1 0,-26 0z" />
+
+    <!-- Eyes. -->
+    <path
+        android:fillColor="#FFFFF1E0"
+        android:pathData="M46.1,49.5a3.4,3.4 0,1 0,6.8 0a3.4,3.4 0,1 0,-6.8 0z M55.1,49.5a3.4,3.4 0,1 0,6.8 0a3.4,3.4 0,1 0,-6.8 0z" />
+</vector>
